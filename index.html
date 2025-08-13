@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Test</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Username Modal -->
+    <div id="username-modal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-user"></i> Welcome to Typing Speed Test!</h2>
+            <p>Enter your name to start tracking your progress:</p>
+            <input type="text" id="username-input" placeholder="Enter your name..." maxlength="20">
+            <button id="start-journey-btn" class="btn btn-primary">
+                <i class="fas fa-rocket"></i> Start My Journey
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-keyboard"></i> Typing Speed Test</h1>
+            <p class="subtitle">Test your typing speed and accuracy</p>
+            <div class="user-info">
+                <span class="welcome-text">Welcome, <span id="user-name-display">User</span>!</span>
+                <button id="evolution-btn" class="btn btn-evolution">
+                    <i class="fas fa-chart-line"></i> View Evolution
+                </button>
+            </div>
+        </header>
+
+        <div class="controls">
+            <div class="difficulty-selector">
+                <label for="difficulty">Difficulty:</label>
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+            
+            <div class="timer-selector">
+                <label for="timer">Duration:</label>
+                <select id="timer">
+                    <option value="30">30 seconds</option>
+                    <option value="60" selected>1 minute</option>
+                    <option value="120">2 minutes</option>
+                    <option value="300">5 minutes</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-value" id="wpm">0</div>
+                <div class="stat-label">WPM</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="accuracy">100%</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="time-left">60</div>
+                <div class="stat-label">Time Left</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="errors">0</div>
+                <div class="stat-label">Errors</div>
+            </div>
+        </div>
+
+        <div class="text-container">
+            <div id="text-display" class="text-display"></div>
+        </div>
+
+        <div class="input-container">
+            <textarea 
+                id="text-input" 
+                class="text-input" 
+                placeholder="Click here and start typing when ready..."
+                disabled
+            ></textarea>
+        </div>
+
+        <div class="button-container">
+            <button id="start-btn" class="btn btn-primary">
+                <i class="fas fa-play"></i> Start Test
+            </button>
+            <button id="reset-btn" class="btn btn-secondary">
+                <i class="fas fa-redo"></i> Reset
+            </button>
+        </div>
+
+        <div id="results" class="results hidden">
+            <h2><i class="fas fa-trophy"></i> Test Results</h2>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="result-value" id="final-wpm">0</div>
+                    <div class="result-label">Words Per Minute</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-value" id="final-accuracy">0%</div>
+                    <div class="result-label">Accuracy</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-value" id="final-errors">0</div>
+                    <div class="result-label">Total Errors</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-value" id="final-characters">0</div>
+                    <div class="result-label">Characters Typed</div>
+                </div>
+            </div>
+            <div class="performance-message" id="performance-message"></div>
+        </div>
+
+        <!-- Evolution Page -->
+        <div id="evolution-page" class="evolution-page hidden">
+            <div class="evolution-header">
+                <h2><i class="fas fa-chart-line"></i> Your Typing Evolution</h2>
+                <button id="close-evolution-btn" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+            
+            <div class="evolution-stats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="total-tests">0</div>
+                        <div class="stat-text">Total Tests</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-rocket"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="best-wpm">0</div>
+                        <div class="stat-text">Best WPM</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="best-accuracy">0%</div>
+                        <div class="stat-text">Best Accuracy</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="days-practicing">0</div>
+                        <div class="stat-text">Days Practicing</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="evolution-chart">
+                <h3><i class="fas fa-line-chart"></i> Progress Over Time</h3>
+                <canvas id="progress-chart" width="800" height="400"></canvas>
+            </div>
+
+            <div class="recent-tests">
+                <h3><i class="fas fa-history"></i> Recent Test Results</h3>
+                <div class="test-history" id="test-history">
+                    <div class="no-data">No test results yet. Start typing to see your progress!</div>
+                </div>
+            </div>
+
+            <div class="achievements">
+                <h3><i class="fas fa-medal"></i> Achievements</h3>
+                <div class="achievement-grid" id="achievement-grid">
+                    <div class="achievement locked">
+                        <i class="fas fa-baby"></i>
+                        <span>First Steps</span>
+                        <small>Complete your first test</small>
+                    </div>
+                    <div class="achievement locked">
+                        <i class="fas fa-fire"></i>
+                        <span>Speed Demon</span>
+                        <small>Reach 40+ WPM</small>
+                    </div>
+                    <div class="achievement locked">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Accuracy Master</span>
+                        <small>Achieve 95%+ accuracy</small>
+                    </div>
+                    <div class="achievement locked">
+                        <i class="fas fa-crown"></i>
+                        <span>Typing King</span>
+                        <small>Reach 60+ WPM</small>
+                    </div>
+                    <div class="achievement locked">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Consistent</span>
+                        <small>Practice 5 days in a row</small>
+                    </div>
+                    <div class="achievement locked">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Scholar</span>
+                        <small>Complete 50 tests</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2024 Typing Speed Test. Practice makes perfect!</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
